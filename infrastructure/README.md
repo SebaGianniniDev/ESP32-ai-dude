@@ -25,10 +25,10 @@ docker compose up -d --wait
 docker compose ps
 Set-Location backend
 .\mvnw.cmd clean verify
-java "-Duser.timezone=UTC" -jar target/ai-dude-backend-0.0.1-SNAPSHOT.jar --server.port=0
+java "-Duser.timezone=UTC" -jar target/ai-dude-backend-0.0.1-SNAPSHOT.jar
 ```
 
-UTC evita que JDBC envíe el alias America/Buenos_Aires rechazado por la imagen. Surefire aplica la misma opción a su JVM. El último comando usa un puerto HTTP libre en localhost. Terminar con Ctrl+C. Al arrancar desde backend, el perfil local importa expresamente ../.env como properties. Compose interpola .env desde la raíz de manera independiente. También se pueden proporcionar las tres variables directamente al proceso Java. El perfil test no importa ese archivo. Las pruebas de persistencia usan Testcontainers con una base y un puerto propios. Requieren Docker aun si Compose está detenido.
+UTC evita que JDBC envíe el alias America/Buenos_Aires rechazado por la imagen. Surefire aplica la misma opción a su JVM. El último comando usa 127.0.0.1:8090. Para pedir un puerto libre establecer AIDUDE_HTTP_PORT=0. La base utiliza Etc/UTC. Ver ADR-021. Terminar con Ctrl+C. Al arrancar desde backend, el perfil local importa expresamente ../.env como properties. Compose interpola .env desde la raíz de manera independiente. También se pueden proporcionar las tres variables directamente al proceso Java. El perfil test no importa ese archivo. Las pruebas de persistencia usan Testcontainers con una base y un puerto propios. Requieren Docker aun si Compose está detenido.
 
 Desde la raíz, después del primer arranque, consultar la versión y la historia sin imprimir credenciales.
 

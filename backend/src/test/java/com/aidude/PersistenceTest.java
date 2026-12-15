@@ -15,13 +15,23 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
 
+import com.zaxxer.hikari.HikariDataSource;
+import org.springframework.boot.test.web.server.LocalServerPort;
+
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.time.Duration;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 @Testcontainers
 @ActiveProfiles("test")
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.NONE)
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class PersistenceTest {
     // Match the pgvector 1.0.0-pg17-trixie index pinned in compose.yaml.
     private static final DockerImageName IMAGE = DockerImageName
@@ -69,5 +79,57 @@ class PersistenceTest {
                 select count(*) from flyway_schema_history
                 where version = '1' and script = 'V1__enable_pgvector.sql' and success
                 """, Integer.class));
+    }
+
+    @Test
+    void usesUtcForJvmAndJdbcSession(@Autowired JdbcTemplate jdbc) {
+        assertEquals(ZoneOffset.UTC, ZoneId.systemDefault().normalized());
+        assertEquals(ZoneOffset.UTC, ZoneId.of(jdbc.queryForObject("show timezone", String.class)).normalized());
+    }
+
+    @Test
+    void reportsDatabaseLossAndRecovery(@LocalServerPort int port,
+                                        @Autowired HikariDataSource pool) throws Exception {
+        assertHealth(port, 200, "UP");
+        try {
+            allowTestConnections(false);
+            pool.getHikariPoolMXBean().softEvictConnections();
+            assertHealth(port, 503, "DOWN");
+        } finally {
+            allowTestConnections(true);
+        }
+        assertHealth(port, 200, "UP");
+    }
+
+    private static void allowTestConnections(boolean allow) throws Exception {
+        // Only the disposable container's maintenance database can execute this command.
+        var result = postgres.execInContainer("psql", "-X", "-v", "ON_ERROR_STOP=1",
+                "-U", postgres.getUsername(), "-d", "postgres", "-c",
+                "ALTER DATABASE aidude_test ALLOW_CONNECTIONS " + allow);
+        assertEquals(0, result.getExitCode(), result.getStderr());
+    }
+
+    private static void assertHealth(int port, int code, String status) throws Exception {
+        var response = get(port, "/actuator/health");
+        assertEquals(code, response.statusCode());
+        assertEquals("{\"status\":\"" + status + "\"}", response.body());
+        System.out.printf("HEALTH_CHECK HTTP %d %s%n", code, status);
+    }
+
+    @Test
+    void hidesManagementDetails(@LocalServerPort int port) throws Exception {
+        for (var path : new String[]{"/actuator", "/actuator/env", "/actuator/configprops",
+                "/actuator/beans", "/actuator/metrics", "/actuator/health/db", "/actuator/health/liveness",
+                "/actuator/health/readiness"}) {
+            assertEquals(404, get(port, path).statusCode(), path);
+        }
+    }
+
+    private static HttpResponse<String> get(int port, String path) throws Exception {
+        var request = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + path))
+                .timeout(Duration.ofSeconds(12)).GET().build();
+        try (var client = HttpClient.newBuilder().proxy(HttpClient.Builder.NO_PROXY).build()) {
+            return client.send(request, HttpResponse.BodyHandlers.ofString());
+        }
     }
 }

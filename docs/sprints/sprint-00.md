@@ -13,8 +13,8 @@ Objetivo v0.0.1. Estado en progreso. Evidencia: auditoría de Java/Git, Docker h
 - [x] S0-010 Flyway
 - [x] S0-011 Configuración de entorno
 - [x] S0-012 Contratos fundamentales
-- [ ] S0-013 Health endpoint
-- [ ] S0-014 Pruebas
+- [x] S0-013 Health endpoint
+- [x] S0-014 Pruebas
 - [ ] S0-015 GitHub Actions
 - [x] S0-016 ADRs (índice histórico y ocho ADR individuales)
 - [ ] S0-017 Pull Request de fundación
@@ -33,3 +33,6 @@ Tras auditoría favorable de 3ead872 se autorizó solo persistencia. S0-009, 010
 
 ## Checkpoint de persistencia
 Revisión favorable y nueva verificación limpia con 11 pruebas aprobadas. Se conservan 13 de 18 tareas completas. Las fases 5 y 6 requieren publicación exitosa de este checkpoint.
+
+## Fases 5 y 6 · 2026-12-15
+S0-013 y S0-014 verificados por HTTP y 14 pruebas locales. 15/18 al preparar el checkpoint. S0-015 implementada, pendiente de evidencia del run remoto de este commit antes de marcarla completa. S0-017 y S0-018 pendientes de fase 7, no autorizada.

@@ -10,3 +10,6 @@ Fases 1–3 con revisión arquitectónica favorable y auditoría independiente d
 
 ## Estado vigente · fase 4 · 2026-12-15
 La auditoría de 3ead872 fue favorable. El propietario aceptó provisionalmente Spring AI BOM 2.0.3 y Tomcat 11.0.30 y mantiene el router y la política de permisos. La autorización de fase 4 reemplaza la pausa anterior. Compose y Testcontainers verificados con PostgreSQL 17.12 y vector 1.0.0. Perfil local con .env explícito, perfil test aislado. Ver instrucciones de UTC en [infraestructura](../infrastructure/README.md). Dos arranques completos y 11 pruebas exitosas. Esperar revisión antes de fase 5.
+
+## Fases 5 y 6 · 2026-12-15
+Checkpoint de persistencia publicado en 009ca9b. Autorizadas e implementadas salud y CI. ADR-021 establece UTC. Puerto local 8090 configurable con AIDUDE_HTTP_PORT. Actuator limitado a health. Docker obligatorio en verify. Resultado local de 14 pruebas en el informe. Verificar Actions para el SHA publicado. Esperar aprobación para fase 7.

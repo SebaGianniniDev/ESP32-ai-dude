@@ -1,7 +1,5 @@
-# Entrega de fase 4 · 2026-12-15
+# Entrega de fases 5 y 6 · 2026-12-15
 
-Rama chore/sprint-0-bootstrap, base 3ead872 auditada favorablemente. Revisión favorable. El propietario autorizó las fases 5 y 6 una vez publicado el checkpoint de persistencia.
+Rama chore/sprint-0-bootstrap. Persistencia publicada en 009ca9b. El checkpoint de salud y CI debe validarse en GitHub Actions por SHA tras el push. El resultado local no acredita CI. Detenerse para revisión antes de la fase 7.
 
-PostgreSQL 17.12 y vector 1.0.0 operativos en 127.0.0.1:5433. Volumen aidude_postgres_data conservado y .env local ignorado. Backend detenido tras dos arranques completos en Windows. No regenerar la clave de un volumen existente.
-
-Leer AGENTS.md, contexto, sprint, [instrucciones](../../infrastructure/README.md), [resultados](TECHNICAL_REPORT.md) y [pendientes](OPEN_QUESTIONS.md). Desde backend usar JDK 21 con UTC para el JAR. El Wrapper ya aplica UTC a las pruebas. Clean verify pasó 11 de 11. La única tabla pública es el historial Flyway. No se implementó fase 5.
+Leer AGENTS.md, contexto, sprint, [instrucciones](../../backend/README.md), [evidencia](TECHNICAL_REPORT.md) y [pendientes](OPEN_QUESTIONS.md). Java 21 en UTC. Docker obligatorio. Desde backend ejecutar `.\mvnw.cmd -B -ntp clean verify`. Pasaron 14 pruebas locales. No hay claves de proveedores. No interrumpir la base de desarrollo para probar salud.

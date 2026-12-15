@@ -21,6 +21,7 @@
 | [ADR-018](ADR-018.md) | Spring Modulith | Aprobada |
 | [ADR-019](ADR-019.md) | Plataforma de construcción | Aprobada |
 | [ADR-020](ADR-020.md) | Contratos y políticas iniciales | Aprobada |
+| [ADR-021](ADR-021.md) | UTC, instantes y zona del usuario | Aprobada |
 
 Contexto: recursos limitados y necesidad de independencia de proveedores. Alternativas descartadas inicialmente: microservicios, entrenamiento desde cero, modelos grandes en el servidor y dependencia directa del MCP de un proveedor. Consecuencias: menor complejidad operativa, necesidad de límites modulares y adaptadores, dependencia de Internet para inferencia remota. Registrar ADRs individuales para decisiones nuevas o revisadas con contexto, alternativas y consecuencias.
 

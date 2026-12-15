@@ -73,3 +73,18 @@ Se compararon mediante psql y Compare-Object los resultados antes y después. Ba
 
 ## Checkpoint de persistencia
 Desde backend, `.\mvnw.cmd -B -ntp clean verify` pasó en 46,190 s con 11 pruebas, cero fallos, errores u omisiones. Se verificaron los 17 archivos de entrega, exclusión de .env, logs y target, ausencia de la credencial local y coincidencia del digest de pgvector 1.0.0-pg17-trixie en Compose y Testcontainers. Script mvnw en modo 100755.
+
+## Fases 5 y 6 · 2026-12-15
+Se confirmó en origin el commit 009ca9bc0f99a530ae0f036c309a8b388ad14f62 antes de comenzar. Se verificó 8090 disponible con los listeners de Windows. El perfil local usa AIDUDE_HTTP_PORT con valor predeterminado 8090 y el perfil test usa puerto aleatorio. El JAR se ejecutó desde backend con `java "-Duser.timezone=UTC" -jar target/ai-dude-backend-0.0.1-SNAPSHOT.jar`. Sin override escuchó en 8090 y con AIDUDE_HTTP_PORT=0 en 49242. Se detuvieron solo las JVM de verificación. SHOW TIMEZONE mediante psql informó Etc/UTC. La prueba de zona verificó UTC en JVM y JDBC.
+
+### Evidencia HTTP y Maven
+Desde backend se ejecutó `.\mvnw.cmd -B -ntp clean verify`. Primer intento con 14 pruebas, un fallo, sin omisiones. Spring Boot incluía los nombres de los grupos liveness y readiness en la respuesta. Se desactivaron las sondas y se añadió la verificación de que ambas rutas devuelven 404. Se mantuvo la comparación exacta del cuerpo.
+
+Repetición con BUILD SUCCESS en 53,667 s, código 0. ArchitectureTest 2, RouterTest 4, PersistenceTest 6, PolicyWiringTest 1 y PermissionTest 1. Total 14 sin fallos, errores ni omisiones. El test de GET /actuator/health comprobó en orden 200 {"status":"UP"}, 503 {"status":"DOWN"} y 200 {"status":"UP"}. Para simular indisponibilidad se bloquearon conexiones únicamente a aidude_test dentro del contenedor efímero, se desalojaron las conexiones del pool y se restauró el permiso en finally. El error de conexión de Hikari durante esa ventana es esperado. Se comprobó 404 en descubrimiento, env, configprops, beans, metrics, health/db y ambas sondas. Sin cambios en PostgreSQL de desarrollo ni en su volumen.
+
+### Automatización
+GitHub Actions con ubuntu-24.04, Temurin 21, contents read, checkout sin persistir credenciales, Docker obligatorio y Wrapper 100755. git ls-remote confirmó los SHA de actions/checkout v6.1.0 y actions/setup-java v5.7.0 en los repositorios oficiales. Se comprueban informes Surefire de arquitectura y persistencia. El resultado remoto debe consultarse por SHA después del push.
+
+Mockito emite una advertencia al adjuntar dinámicamente su agente en JDK 21. No hubo fallos por este motivo. [JEP 451](https://openjdk.org/jeps/451) anticipa restricciones futuras. Antes de actualizar el JDK evaluar el agente al inicio de la JVM de pruebas si se necesita instrumentación inline. No se silenciaron avisos ni se cambiaron dependencias.
+
+La comprobación final del JAR local confirmó 127.0.0.1:8090, user.timezone=UTC con jcmd VM.system_properties filtrado y HTTP 200 {"status":"UP"} con curl. Docker Compose mantuvo postgres healthy en 127.0.0.1:5433.
