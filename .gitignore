@@ -1,0 +1,26 @@
+# Secrets and personal data
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+credentials*.json
+secrets/
+data/
+backups/
+*.dump
+*.sqlite*
+*.log
+# Build and IDE
+target/
+node_modules/
+dist/
+.idea/
+*.iml
+.vscode/
+.venv/
+__pycache__/
+.pio/
+.DS_Store
