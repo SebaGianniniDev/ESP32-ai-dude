@@ -35,3 +35,8 @@ REST versionada /api/v1, SSE para texto, WebSocket para audio posterior, MQTT pa
 
 ## Despliegue
 Desarrollo Windows/WSL2 y Docker Compose; destino Linux ligero con 4 GB RAM, aún sin pruebas de rendimiento. Modelos externos al inicio. No exponer servicios a Internet por defecto. No Kubernetes, Kafka ni modelos grandes locales inicialmente. Local-first significa control local de datos, no que la inferencia remota sea privada u offline.
+
+## Fundación aprobada el 2026-12-15
+Los ADR 003, 004, 007, 009, 010 y 018–020 concretan la propuesta anterior. Un JAR Maven en backend con Java 21, Spring Boot y Modulith. Solo llm y security tienen casos de uso en estas fases. Los paquetes raíz exponen los seis contratos del ADR-020. Los paquetes internal contienen políticas y configuración Spring. El router se construye con proveedores de texto ordenados por identificador. Sin proveedores devuelve selección vacía. Toda acción se deniega.
+
+Spring AI se limita al BOM. PostgreSQL 17, pgvector, JDBC y Flyway son la estrategia aprobada para fase 4. Configuración en application.properties y perfiles local y test. Producción reservada. Los demás módulos, estados, entidades e interfaces de la propuesta son objetivos futuros.

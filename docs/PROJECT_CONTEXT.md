@@ -1,6 +1,9 @@
 # Contexto técnico del proyecto
-AI Dude combina asistente personal con voz y memoria y agente autónomo MCP. El ESP32 es interfaz opcional, no requisito del núcleo. Repositorio ESP32-ai-dude, rama principal main y rama de fundación chore/sprint-0-bootstrap. Desarrollo Java 21 y Docker en Windows, ambos verificados; Maven Wrapper previsto, todavía no generado. Docker hello-world satisfactorio; Compose y Testcontainers pendientes de prueba real. No se necesita pagar APIs para Sprint 0.
+AI Dude combina asistente personal con voz y memoria y agente autónomo MCP. El ESP32 es interfaz opcional, no requisito del núcleo. Repositorio ESP32-ai-dude, rama principal main y rama de fundación chore/sprint-0-bootstrap. Desarrollo Java 21 y Docker en Windows, ambos verificados; Maven Wrapper 3.3.4 generado y verificado con Maven 3.10.3. Docker hello-world satisfactorio; Compose y Testcontainers pendientes de prueba real. No se necesita pagar APIs para Sprint 0.
 
-Acuerdos: monolito modular, MCP independiente del proveedor, memoria propia, seguridad desde backend, software antes que hardware. Candidatos: Spring AI, Spring Modulith, PostgreSQL/pgvector, React/TypeScript. Versiones exactas, licencia y visibilidad definitiva pendientes. No incluir datos privados en este documento público.
+Acuerdos: monolito modular, MCP independiente del proveedor, memoria propia, seguridad desde backend, software antes que hardware. Aprobados Spring AI solo BOM, Spring Modulith, PostgreSQL 17 con pgvector, JDBC y Flyway. React/TypeScript sigue como candidato. Licencia y visibilidad definitiva pendientes. No incluir datos privados en este documento público.
 
 Flujo: propietario aprueba decisiones y PR; ChatGPT arquitectura/revisión; Codex implementación y pruebas. Fuente de verdad técnica: documentos versionados y evidencias de pruebas. Sprint activo: docs/sprints/sprint-00.md.
+
+## Corte del 2026-12-15
+Fases 1–3 con revisión arquitectónica favorable y auditoría independiente de código pendiente. Un JAR en backend con configuración properties, contratos puros en llm y security, selección determinística y denegación total. Ver [entrega](collaboration/HANDOFF.md), [evidencia](collaboration/TECHNICAL_REPORT.md) y [pendientes](collaboration/OPEN_QUESTIONS.md). No iniciar fase 4 sin autorización. Los ADR 003, 004, 007, 009, 010 y 018–020 detallan decisiones y cambios.

@@ -2,7 +2,7 @@
 
 Personal AI assistant and autonomous agent with independent MCP integration, persistent memory, multi-provider inference and future ESP32 voice/IoT interfaces.
 
-**Status:** Sprint 0 — foundation; no executable backend yet.
+**Status:** Sprint 0 — foundation; backend JAR available after verification. Full startup requires PostgreSQL configuration in phase 4.
 
 ## Documentation
 - [Architecture](ARCHITECTURE.md)
@@ -14,6 +14,6 @@ Personal AI assistant and autonomous agent with independent MCP integration, per
 - [Contributing](CONTRIBUTING.md)
 
 ## Development prerequisites
-Java 21, Git, Docker with Compose, and an IDE. Maven Wrapper will be included with the backend. Node.js is needed for the future frontend. No paid API keys are required for Sprint 0.
+Java 21, Git, Docker with Compose, and an IDE. Use the Maven Wrapper in backend. Node.js is needed for the future frontend. No paid API keys are required for Sprint 0.
 
-Build and startup instructions will be added once validated. License pending; no open-source license has been granted yet.
+See [backend verification](backend/README.md) and [handoff](docs/collaboration/HANDOFF.md). License pending; no open-source license has been granted yet.

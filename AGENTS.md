@@ -10,3 +10,5 @@ Read ARCHITECTURE.md, SECURITY.md, ROADMAP.md, docs/PROJECT_CONTEXT.md and the a
 - Require backend authorization for tool calls, deny by default, and require explicit approval for external writes or destructive actions. No unrestricted shell execution.
 - Tests must not require paid APIs; use fakes and isolated integration databases. Run Maven Wrapper verify and relevant architecture tests; report actual commands/results and blockers.
 - Update sprint progress and changelog only for verified work. Do not claim unimplemented features are functional. Document decisions and deviations for owner review.
+
+- Maintain docs/collaboration/HANDOFF.md, TECHNICAL_REPORT.md and OPEN_QUESTIONS.md on every delivery. Record scope, commands, actual outcomes, blockers and pending owner decisions. Keep sprint status, project context and changelog consistent with verified evidence.
