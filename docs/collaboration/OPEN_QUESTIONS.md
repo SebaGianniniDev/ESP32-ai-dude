@@ -1,12 +1,7 @@
-# Pendientes · 2026-12-15
+# Pendientes tras fase 4 · 2026-12-15
 
-## Auditoría independiente tras la revisión arquitectónica favorable
-- ¿Se ratifican el BOM de Spring AI 2.0.3 y la excepción Tomcat 11.0.30 documentados en ADR-003 y ADR-019?
-- ¿Se acepta la prioridad lexicográfica fija por ID y el resultado vacío sin proveedores? El contrato actual solo decide compatibilidad de texto.
-- Revisar la actualización del JDK 21.0.9 instalado antes de un despliegue. No se modificaron herramientas globales.
-
-## Antes de fases posteriores
-- Autorizar por separado la fase 4 y validar versión exacta y digest de PostgreSQL 17 con pgvector, permisos de migración y configuración local y de pruebas.
-- Confirmar la ejecución de mvnw en Linux en la fase de CI. El checkpoint prepara el script con modo 100755.
-- Antes de habilitar herramientas definir identidad, destino, argumentos, caducidad y aprobación. La política actual siempre deniega.
-- Licencia y visibilidad quedan en manos del propietario. Sin cambios.
+- Revisión favorable de persistencia. Fases 5 y 6 condicionadas al checkpoint. Pendientes salud del backend, CI, PR y tag.
+- Spring AI BOM 2.0.3 y Tomcat 11.0.30 aceptados provisionalmente. Revisar al actualizar Boot. Se mantiene la selección por ID durante Sprint 0 y la denegación total.
+- Mantener UTC en la JVM local y revisar portabilidad al validar otros entornos. No se probó arm64 ni un host sin Docker. Revisar advertencia de instrumentación de Mockito antes de cambiar de JDK.
+- Antes de producción definir roles de instalación, migración y ejecución separados, gestión de secretos, respaldo y actualización del digest. El rol local es superusuario.
+- Licencia y visibilidad sin cambios.

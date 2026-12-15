@@ -9,9 +9,9 @@ Objetivo v0.0.1. Estado en progreso. Evidencia: auditoría de Java/Git, Docker h
 - [x] S0-006 Documentación inicial (auditoría y documentos de colaboración)
 - [x] S0-007 Generar Spring Boot
 - [x] S0-008 Configurar modularidad
-- [ ] S0-009 PostgreSQL y pgvector
-- [ ] S0-010 Flyway
-- [ ] S0-011 Configuración de entorno
+- [x] S0-009 PostgreSQL y pgvector
+- [x] S0-010 Flyway
+- [x] S0-011 Configuración de entorno
 - [x] S0-012 Contratos fundamentales
 - [ ] S0-013 Health endpoint
 - [ ] S0-014 Pruebas
@@ -27,3 +27,9 @@ S0-005, 006 y 016 se acreditan con la estructura, los documentos de colaboració
 
 ## Checkpoint de fases 1–3 · 2026-12-15
 Revisión arquitectónica favorable. Maven Wrapper clean verify pasó 8 de 8 pruebas sin omisiones. Se mantienen 10 de 18 tareas completas. S0-011 y S0-014 siguen parciales. Arranque pendiente de persistencia funcional. Próximo paso autorizado tras publicar la rama de trabajo: auditoría independiente del código en GitHub. Sin avance a fase 4.
+
+## Fase 4 · 2026-12-15
+Tras auditoría favorable de 3ead872 se autorizó solo persistencia. S0-009, 010 y 011 verificados con Compose, V1, perfiles local y test, dos arranques y reinicio sin duplicación. 13 de 18 tareas completas. S0-014 sigue parcial con 11 pruebas aprobadas, pendientes las verificaciones posteriores. S0-013, 015, 017 y 018 abiertos. [Evidencia](../collaboration/TECHNICAL_REPORT.md). Esperar revisión.
+
+## Checkpoint de persistencia
+Revisión favorable y nueva verificación limpia con 11 pruebas aprobadas. Se conservan 13 de 18 tareas completas. Las fases 5 y 6 requieren publicación exitosa de este checkpoint.

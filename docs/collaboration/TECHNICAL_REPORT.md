@@ -40,3 +40,36 @@ Revisión arquitectónica favorable. Base local y remota 962d7b2 en chore/sprint
 Desde backend, `.\mvnw.cmd -B -ntp clean verify` finalizó con BUILD SUCCESS y código 0 en 46,532 s. ArchitectureTest 2, RouterTest 4, PolicyWiringTest 1 y PermissionTest 1. Total 8, sin errores, fallos ni omisiones. ADR-003 y ADR-019 coinciden con el POM para Spring AI BOM 2.0.3 y Tomcat 11.0.30. Revisar la excepción al actualizar Boot.
 
 El checkpoint no repitió el arranque completo. Sigue pendiente por falta de persistencia funcional. No hay pruebas de integración con PostgreSQL ni autorización para iniciar fase 4.
+
+## Fase 4 · 2026-12-15
+
+Base 3ead872 en chore/sprint-0-bootstrap, limpia al comenzar. Auditoría anterior favorable. Sin cambios en Java 21.0.9, Maven 3.10.3, Boot 4.1.3, Spring AI BOM 2.0.3, Tomcat 11.0.30, JDBC 42.7.14, Flyway 12.4.0 ni Testcontainers 2.0.5. Router y política de permisos intactos.
+
+### Imagen y operación
+
+- git status -sb, git log -1 --oneline, git check-ignore .env y consulta de listeners TCP de Windows. Puerto 5433 libre. Otro proyecto utiliza 8080, se eligió HTTP dinámico en loopback.
+- docker version y docker compose version confirmaron Engine 29.3.1 linux/amd64 y Compose v5.1.1.
+- docker buildx imagetools inspect pgvector/pgvector:1.0.0-pg17-trixie, docker pull de esa etiqueta y docker image inspect con campos seleccionados. [Imagen del proyecto pgvector](https://github.com/pgvector/pgvector#docker). Índice OCI pgvector/pgvector@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061. Manifiesto linux/amd64 sha256:daa6fb8da6420762abb3c120329cc5718851dc0eedff0e7cfbdbf88f0d3dd5a2. El índice también incluye arm64, sin ejecución en esa arquitectura.
+- docker compose config -q, docker compose up -d --wait --wait-timeout 120 y docker compose ps. Servicio postgres healthy en 127.0.0.1:5433. Volumen aidude_postgres_data. Credencial generada únicamente en .env ignorado. No incluir salidas de configuración con valores expandidos.
+- docker compose exec -T postgres psql -U aidude -d aidude. El catálogo reportó PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1), vector 1.0.0, superuser=true y trusted=false para la extensión, y rol local administrador. Ver ADR-004 para separación de privilegios.
+
+### Pruebas de persistencia
+
+Desde backend, `.\mvnw.cmd -B -ntp clean verify` inicialmente terminó con BUILD FAILURE, 11 pruebas, 3 errores y 0 omisiones. El controlador envió America/Buenos_Aires. pg_timezone_names confirmó UTC y America/Argentina/Buenos_Aires, pero no ese alias. Se agregó únicamente la opción JVM UTC a Surefire y al arranque local documentado. Sin cambios globales ni de versión.
+
+La repetición del mismo comando terminó con BUILD SUCCESS, código 0, 1 min 20 s. ArchitectureTest 2, RouterTest 4, PolicyWiringTest 1, PermissionTest 1 y PersistenceTest 3. Total 11, cero fallos, errores u omisiones. Advertencia de Mockito sobre instrumentación dinámica en JDK futuros.
+
+PersistenceTest usa @Testcontainers sin desactivación por falta de Docker. El contenedor sirve aidude_test con rol propio y contraseña efímera. docker ps confirmó 127.0.0.1:57579 en esta ejecución. Se probaron conexión, identidad, versión mayor, vector_dims, versión de extensión, historial de V1, validate y cero migraciones al repetir migrate. Antes del primer arranque local se comprobó que to_regclass('public.flyway_schema_history') seguía siendo NULL en aidude.
+
+### Arranque y reinicio local
+
+Se ejecutó dos veces desde backend `java "-Duser.timezone=UTC" -jar target/ai-dude-backend-0.0.1-SNAPSHOT.jar --server.port=0` con el perfil local predeterminado y sin variables POSTGRES_* en el proceso de lanzamiento. La importación explícita de ../.env funcionó. Se comprobó el listener de Windows y se finalizaron únicamente los procesos Java de verificación.
+
+1. Inicio en 19,297 s en 127.0.0.1:59673. Flyway aplicó una migración.
+2. docker compose restart postgres y docker compose up -d --wait. Sin eliminación de volúmenes.
+3. Segundo inicio en 16,977 s en 127.0.0.1:59695. Flyway validó V1 y no migró de nuevo.
+
+Se compararon mediante psql y Compare-Object los resultados antes y después. Base y rol aidude, vector 1.0.0, vector_dims de prueba igual a 2. Una sola entrada V1__enable_pgvector.sql, rango 1, checksum -929483003, installed_on 2026-12-15 20:12:43.621962 y success=true sin cambios. La única tabla de public fue flyway_schema_history. docker compose ps final healthy para PostgreSQL. No se probó ningún endpoint HTTP. No se ejecutaron fases 5–7.
+
+## Checkpoint de persistencia
+Desde backend, `.\mvnw.cmd -B -ntp clean verify` pasó en 46,190 s con 11 pruebas, cero fallos, errores u omisiones. Se verificaron los 17 archivos de entrega, exclusión de .env, logs y target, ausencia de la credencial local y coincidencia del digest de pgvector 1.0.0-pg17-trixie en Compose y Testcontainers. Script mvnw en modo 100755.

@@ -1,8 +1,7 @@
-# Entrega de Sprint 0 · 2026-12-15
+# Entrega de fase 4 · 2026-12-15
 
-Rama exclusiva `chore/sprint-0-bootstrap`. Base 962d7b2. Revisión arquitectónica favorable de fases 1–3. Checkpoint para auditoría independiente en GitHub. Detenerse hasta que el propietario autorice continuar.
+Rama chore/sprint-0-bootstrap, base 3ead872 auditada favorablemente. Revisión favorable. El propietario autorizó las fases 5 y 6 una vez publicado el checkpoint de persistencia.
 
-- Leer AGENTS.md, contexto, sprint, [informe](TECHNICAL_REPORT.md) y [pendientes](OPEN_QUESTIONS.md). Confirmar rama y conservar cambios locales.
-- Desde backend con JDK 21 ejecutar `.\mvnw.cmd clean verify` en Windows. El checkpoint pasó 8 pruebas con clean verify, sin omisiones. El JAR no inicia sin configuración JDBC.
-- Revisar ADR 003, 004, 007, 009, 010 y 018–020. Los paquetes llm y security contienen los únicos contratos. La selección vacía y la denegación de toda acción son intencionales.
-- La próxima fase autorizable es persistencia. No se implementaron Compose, migraciones, integración, health personalizado, CI ni publicación.
+PostgreSQL 17.12 y vector 1.0.0 operativos en 127.0.0.1:5433. Volumen aidude_postgres_data conservado y .env local ignorado. Backend detenido tras dos arranques completos en Windows. No regenerar la clave de un volumen existente.
+
+Leer AGENTS.md, contexto, sprint, [instrucciones](../../infrastructure/README.md), [resultados](TECHNICAL_REPORT.md) y [pendientes](OPEN_QUESTIONS.md). Desde backend usar JDK 21 con UTC para el JAR. El Wrapper ya aplica UTC a las pruebas. Clean verify pasó 11 de 11. La única tabla pública es el historial Flyway. No se implementó fase 5.

@@ -7,3 +7,6 @@ Flujo: propietario aprueba decisiones y PR; ChatGPT arquitectura/revisión; Code
 
 ## Corte del 2026-12-15
 Fases 1–3 con revisión arquitectónica favorable y auditoría independiente de código pendiente. Un JAR en backend con configuración properties, contratos puros en llm y security, selección determinística y denegación total. Ver [entrega](collaboration/HANDOFF.md), [evidencia](collaboration/TECHNICAL_REPORT.md) y [pendientes](collaboration/OPEN_QUESTIONS.md). No iniciar fase 4 sin autorización. Los ADR 003, 004, 007, 009, 010 y 018–020 detallan decisiones y cambios.
+
+## Estado vigente · fase 4 · 2026-12-15
+La auditoría de 3ead872 fue favorable. El propietario aceptó provisionalmente Spring AI BOM 2.0.3 y Tomcat 11.0.30 y mantiene el router y la política de permisos. La autorización de fase 4 reemplaza la pausa anterior. Compose y Testcontainers verificados con PostgreSQL 17.12 y vector 1.0.0. Perfil local con .env explícito, perfil test aislado. Ver instrucciones de UTC en [infraestructura](../infrastructure/README.md). Dos arranques completos y 11 pruebas exitosas. Esperar revisión antes de fase 5.

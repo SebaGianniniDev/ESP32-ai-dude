@@ -2,7 +2,7 @@
 
 Personal AI assistant and autonomous agent with independent MCP integration, persistent memory, multi-provider inference and future ESP32 voice/IoT interfaces.
 
-**Status:** Sprint 0 — foundation; backend JAR available after verification. Full startup requires PostgreSQL configuration in phase 4.
+**Status:** Sprint 0 — foundation; backend JAR available after verification. Run PostgreSQL 17 with pgvector using [local Compose setup](infrastructure/README.md), then start the backend from Windows. Docker is required for integration tests.
 
 ## Documentation
 - [Architecture](ARCHITECTURE.md)
