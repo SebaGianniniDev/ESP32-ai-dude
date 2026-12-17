@@ -88,3 +88,11 @@ GitHub Actions con ubuntu-24.04, Temurin 21, contents read, checkout sin persist
 Mockito emite una advertencia al adjuntar dinámicamente su agente en JDK 21. No hubo fallos por este motivo. [JEP 451](https://openjdk.org/jeps/451) anticipa restricciones futuras. Antes de actualizar el JDK evaluar el agente al inicio de la JVM de pruebas si se necesita instrumentación inline. No se silenciaron avisos ni se cambiaron dependencias.
 
 La comprobación final del JAR local confirmó 127.0.0.1:8090, user.timezone=UTC con jcmd VM.system_properties filtrado y HTTP 200 {"status":"UP"} con curl. Docker Compose mantuvo postgres healthy en 127.0.0.1:5433.
+
+## Validación remota de 4ad4c63ca166face7e33f8480e0bca129344180a
+[Primer intento](https://github.com/SebaGianniniDev/ESP32-ai-dude/actions/runs/49640960956/job/152887429799) fallido durante la descarga de Maven 3.10.3 por wget antes de compilar. [Reintento del mismo SHA](https://github.com/SebaGianniniDev/ESP32-ai-dude/actions/runs/49640960956/job/152891438785) finalizado con success. BUILD SUCCESS, 14 pruebas, sin fallos, errores u omisiones. Los logs de Linux confirman HTTP 200 UP, 503 DOWN y 200 UP. No se modificó el workflow entre intentos.
+
+## Auditoría independiente y preparación de fase 7 · 2026-12-17
+El propietario confirmó el dictamen favorable tras revisar directamente en GitHub el workflow, Docker Compose, las propiedades, las pruebas de persistencia y los registros del run 49640960956. La descarga falló antes de compilar en el primer intento. El job 152891438785 resolvió el incidente mediante reintento sin cambiar el SHA. No se confirmó la causa de red.
+
+git rev-parse HEAD y git ls-remote origin confirmaron 4ad4c63ca166face7e33f8480e0bca129344180a. git diff HEAD -- backend compose.yaml .github no mostró diferencias. Desde backend, `.\mvnw.cmd -B -ntp clean verify` terminó en 57,318 s con BUILD SUCCESS y 14 pruebas sin fallos, errores ni omisiones. La desconexión intencional de aidude_test verificó 200 UP, 503 DOWN y recuperación 200 UP. El job exitoso corresponde al código auditado. Los checks del PR se consultan por separado.

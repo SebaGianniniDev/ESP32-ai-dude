@@ -7,3 +7,4 @@
 - ADR individuales y documentos de colaboración. Spring AI limitado al BOM 2.0.3 y Tomcat 11.0.30 por revisión de seguridad.
 - 2026-12-15. Fase 4 resuelve el bloqueo JDBC. Compose local, PostgreSQL 17.12, vector 1.0.0, migración Flyway V1 y tres pruebas nuevas con Testcontainers. Dos arranques y reinicio sin duplicación. En ese corte quedaban pendientes salud y CI.
 - 2026-12-15. Salud mínima de Actuator, puerto local configurable, ADR-021 y pruebas aisladas de UTC, exposición y recuperación JDBC. 14 pruebas locales aprobadas. Workflow de GitHub Actions agregado, sujeto a ejecución remota.
+- 2026-12-17. Auditoría arquitectónica favorable de 4ad4c63. GitHub Actions confirmó las 14 pruebas y la recuperación de salud en el reintento del mismo commit tras fallar la descarga de Maven. Preparación documental de v0.0.1, aún sin publicar.

@@ -13,3 +13,6 @@ La auditoría de 3ead872 fue favorable. El propietario aceptó provisionalmente 
 
 ## Fases 5 y 6 · 2026-12-15
 Checkpoint de persistencia publicado en 009ca9b. Autorizadas e implementadas salud y CI. ADR-021 establece UTC. Puerto local 8090 configurable con AIDUDE_HTTP_PORT. Actuator limitado a health. Docker obligatorio en verify. Resultado local de 14 pruebas en el informe. Verificar Actions para el SHA publicado. Esperar aprobación para fase 7.
+
+## Fase 7 en preparación · 2026-12-17
+Auditoría arquitectónica independiente favorable de 4ad4c63. Se revisaron el workflow, Compose, propiedades, pruebas de persistencia y logs de GitHub Actions. S0-015 completada en el segundo intento del mismo SHA. El propietario autorizó el commit documental y abrir el PR hacia main. No autorizó merge, tag ni release. El sprint permanece abierto.

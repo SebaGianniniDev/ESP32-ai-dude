@@ -15,7 +15,7 @@ Objetivo v0.0.1. Estado en progreso. Evidencia: auditoría de Java/Git, Docker h
 - [x] S0-012 Contratos fundamentales
 - [x] S0-013 Health endpoint
 - [x] S0-014 Pruebas
-- [ ] S0-015 GitHub Actions
+- [x] S0-015 GitHub Actions
 - [x] S0-016 ADRs (índice histórico y ocho ADR individuales)
 - [ ] S0-017 Pull Request de fundación
 - [ ] S0-018 Tag v0.0.1
@@ -36,3 +36,9 @@ Revisión favorable y nueva verificación limpia con 11 pruebas aprobadas. Se co
 
 ## Fases 5 y 6 · 2026-12-15
 S0-013 y S0-014 verificados por HTTP y 14 pruebas locales. 15/18 al preparar el checkpoint. S0-015 implementada, pendiente de evidencia del run remoto de este commit antes de marcarla completa. S0-017 y S0-018 pendientes de fase 7, no autorizada.
+
+## Evidencia posterior al push
+S0-015 verificada en [GitHub Actions, intento 2](https://github.com/SebaGianniniDev/ESP32-ai-dude/actions/runs/49640960956/job/152891438785). 16/18 completas. Solo S0-017 y S0-018 pendientes. El 2026-12-17 se autorizó preparar la fase 7 hasta la apertura del PR.
+
+## Preparación de fase 7 · 2026-12-17
+Auditoría independiente favorable del código 4ad4c63. El corte documental anterior a abrir el PR conserva 16/18 tareas verificadas. S0-017 pasa a revisión al abrir el PR y requiere aprobación del propietario. S0-018 requiere publicar v0.0.1 sobre el resultado de la integración autorizada. Mantener abierto el sprint hasta el merge y la publicación del tag.
