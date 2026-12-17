@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+
+### v0.0.1 · Fundación técnica · Publicación pendiente
+
+El PR #1 se integró en main en de1130d con CI exitosa (50058563708). El tag sigue pendiente de autorización y verificación remota. Este hito no acredita preparación para producción.
+
+#### Evolución de la fundación
 - Repositorio inicializado y rama de fundación creada.
 - Documentación inicial, reglas de desarrollo y estructura propuesta.
 - 2026-12-15. Backend Maven con Wrapper, dos módulos, seis contratos, selección determinística y denegación por defecto. JAR verificado. Arranque bloqueado por configuración JDBC pendiente.
