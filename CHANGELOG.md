@@ -2,9 +2,9 @@
 
 ## Unreleased
 
-### v0.0.1 · Fundación técnica · Publicación pendiente
+## [v0.0.1](https://github.com/SebaGianniniDev/ESP32-ai-dude/tree/v0.0.1) · Fundación técnica · 2026-12-17
 
-El PR #1 se integró en main en de1130d con CI exitosa (50058563708). El tag sigue pendiente de autorización y verificación remota. Este hito no acredita preparación para producción.
+El PR #1 se integró en main en de1130d con CI exitosa (50058563708). Tras integrar el PR #2 se publicó y verificó el tag anotado sobre `dc23b0b6f436b0a923f5e3c0a00202dc8b6dd68d`. Este hito no acredita preparación para producción.
 
 #### Evolución de la fundación
 - Repositorio inicializado y rama de fundación creada.

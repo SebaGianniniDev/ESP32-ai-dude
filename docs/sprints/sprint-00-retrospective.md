@@ -1,10 +1,10 @@
 # Retrospectiva del Sprint 0 · Fundación
 
-17 de diciembre de 2026 · 17 de 18 actividades verificadas. El sprint sigue abierto hasta publicar y comprobar el tag anotado v0.0.1.
+17 de diciembre de 2026 · 18 de 18 actividades verificadas. El sprint se cerró al comprobar el tag anotado v0.0.1 en origin.
 
 ## Objetivos y resultados
 
-El objetivo era construir una base que pudiera compilarse, arrancar y demostrar sus límites sin hardware ni APIs de IA pagas. El [PR #1](https://github.com/SebaGianniniDev/ESP32-ai-dude/pull/1) integró la fundación en main mediante `de1130d00e8d4b8a365fc38c7758d030f2e2c16f`. La [CI de main](https://github.com/SebaGianniniDev/ESP32-ai-dude/actions/runs/50058563708) terminó con éxito. La versión propuesta identifica este hito técnico. Sigue pendiente preparar el producto para producción.
+El objetivo era construir una base que pudiera compilarse, arrancar y demostrar sus límites sin hardware ni APIs de IA pagas. El [PR #1](https://github.com/SebaGianniniDev/ESP32-ai-dude/pull/1) integró la fundación en main mediante `de1130d00e8d4b8a365fc38c7758d030f2e2c16f`. La [CI de main](https://github.com/SebaGianniniDev/ESP32-ai-dude/actions/runs/50058563708) terminó con éxito. La versión publicada identifica este hito técnico. Sigue pendiente preparar el producto para producción.
 
 ## Arquitectura y decisiones
 
