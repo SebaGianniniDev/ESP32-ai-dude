@@ -101,3 +101,20 @@ git rev-parse HEAD y git ls-remote origin confirmaron 4ad4c63ca166face7e33f8480e
 GitHub confirmó el merge del [PR #1](https://github.com/SebaGianniniDev/ESP32-ai-dude/pull/1) y el estado success del [run 50058563708](https://github.com/SebaGianniniDev/ESP32-ai-dude/actions/runs/50058563708) en main. Tras git fetch --no-tags origin main, git rev-parse main origin/main devolvió el mismo commit `de1130d00e8d4b8a365fc38c7758d030f2e2c16f`. El árbol coincide con el del último commit del PR, 12a39de.
 
 En docs/sprint-0-closure, desde backend, `.\mvnw.cmd -B -ntp clean verify` terminó con BUILD SUCCESS en 55,023 s. 14 pruebas sin fallos, errores ni omisiones. HTTP 200 UP, 503 DOWN y 200 UP con la base aislada. El SHA de integración de la fundación no determina todavía el destino de v0.0.1. Falta integrar el cierre documental y verificar la publicación autorizada.
+
+## Publicación de v0.0.1
+
+El 2026-12-17 GitHub confirmó el merge del [PR #2](https://github.com/SebaGianniniDev/ESP32-ai-dude/pull/2). Tras `git fetch --no-tags origin main` y `git merge --ff-only origin/main`, main ya estaba sincronizada y limpia. El árbol Git coincidió con el del commit documental 2490a3d. Antes de publicar, `git tag -l v0.0.1` y la consulta de refs/tags/v0.0.1 en origin no devolvieron referencias.
+
+Se creó el tag con `git tag -a v0.0.1 -m "AI Dude v0.0.1 - Technical Foundation"`. Se verificó el tipo tag y se publicó únicamente esa referencia con `git -c push.followTags=false push origin v0.0.1`.
+
+Verificación en origin el 2026-12-17 a las 10:21:54 UTC−03 mediante `git ls-remote --tags origin refs/tags/v0.0.1 'refs/tags/v0.0.1^{}'`:
+
+| Referencia | SHA |
+|---|---|
+| Objeto anotado refs/tags/v0.0.1 | `13ad7c03bac5107048b68cec5e42afa07d91dbe0` |
+| Commit destino refs/tags/v0.0.1^{} | [`dc23b0b6f436b0a923f5e3c0a00202dc8b6dd68d`](https://github.com/SebaGianniniDev/ESP32-ai-dude/commit/dc23b0b6f436b0a923f5e3c0a00202dc8b6dd68d) |
+
+Ambos valores coincidieron con las referencias locales. El registro de S0-018 se prepara en una rama posterior y no cambia el destino del tag.
+
+Verificación local del código etiquetado desde backend con `.\mvnw.cmd -B -ntp clean verify`. BUILD SUCCESS en 52,895 s. 14 pruebas sin fallos, errores ni omisiones. El escenario aislado de pérdida de conexión reprodujo 200 UP, 503 DOWN y 200 UP.

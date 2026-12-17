@@ -19,3 +19,7 @@ Auditoría arquitectónica independiente favorable de 4ad4c63. Se revisaron el w
 
 ## Estado vigente · 2026-12-17
 La auditoría independiente confirmó la integración del PR #1 por el propietario en main (de1130d) y el éxito de Actions 50058563708. S0-017 completa. S0-018 pendiente. La [retrospectiva](sprints/sprint-00-retrospective.md) documenta la fundación y sus límites. La autorización actual termina al abrir el PR documental. El sprint permanece abierto.
+
+## Publicación verificada · 2026-12-17
+
+Sprint 0 cerrado con 18/18 actividades. El PR #2 integró la documentación de cierre en main. El tag anotado v0.0.1 apunta al commit `dc23b0b6f436b0a923f5e3c0a00202dc8b6dd68d`. La [evidencia](collaboration/TECHNICAL_REPORT.md#publicación-de-v001) se registra después de etiquetar, sin modificar el hito. Se trata de una fundación técnica sin garantía de aptitud para producción. Sprint 1 no iniciado.

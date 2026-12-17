@@ -1,5 +1,5 @@
 # Sprint 0 — Fundación
-Objetivo v0.0.1. Estado en progreso. Evidencia: auditoría de Java/Git, Docker hello-world, repositorio clonado e inicializado y rama de trabajo verificada.
+Objetivo v0.0.1. Estado cerrado el 2026-12-17 · 18/18 actividades verificadas. Evidencia: auditoría de Java/Git, Docker hello-world, repositorio clonado e inicializado y rama de trabajo verificada.
 
 - [x] S0-001 Verificar herramientas
 - [x] S0-002 Validar Java y estrategia Maven (Wrapper verificado en S0-007)
@@ -18,7 +18,7 @@ Objetivo v0.0.1. Estado en progreso. Evidencia: auditoría de Java/Git, Docker h
 - [x] S0-015 GitHub Actions
 - [x] S0-016 ADRs (índice histórico y ocho ADR individuales)
 - [x] S0-017 Pull Request de fundación
-- [ ] S0-018 Tag v0.0.1
+- [x] S0-018 Tag v0.0.1
 
 Aceptación: wrapper verify exitoso, Compose/PostgreSQL funcional, migraciones verificadas, health UP, límites modulares comprobados, CI exitosa, PR aprobado y tag publicado. Sin APIs pagas ni hardware obligatorio.
 
@@ -45,3 +45,7 @@ Auditoría independiente favorable del código 4ad4c63. El corte documental ante
 
 ## Integración de la fundación · 2026-12-17
 S0-017 completada. El propietario integró el [PR #1](https://github.com/SebaGianniniDev/ESP32-ai-dude/pull/1) en main con `de1130d00e8d4b8a365fc38c7758d030f2e2c16f`. [CI de main exitosa](https://github.com/SebaGianniniDev/ESP32-ai-dude/actions/runs/50058563708). 17/18 actividades verificadas. [Retrospectiva](sprint-00-retrospective.md). Sprint abierto. S0-018 solo se completa después de verificar el tag remoto.
+
+## Cierre definitivo · 2026-12-17
+
+El propietario integró el [PR #2](https://github.com/SebaGianniniDev/ESP32-ai-dude/pull/2) en main. S0-018 se completó al verificar en origin el [tag anotado v0.0.1](https://github.com/SebaGianniniDev/ESP32-ai-dude/tree/v0.0.1) sobre `dc23b0b6f436b0a923f5e3c0a00202dc8b6dd68d`. Sprint 0 cerrado con 18/18 actividades. Las anotaciones anteriores reflejan el estado de cada etapa. Ver [constancia técnica](../collaboration/TECHNICAL_REPORT.md#publicación-de-v001).
