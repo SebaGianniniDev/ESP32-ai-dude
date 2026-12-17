@@ -1,0 +1,2 @@
+# Contribución
+Crear ramas desde main con prefijos feature/, fix/, chore/, docs/, test/ o refactor/. Usar Conventional Commits y Pull Requests con alcance, pruebas y riesgos. El propietario aprueba el merge. No subir secretos ni datos personales. Revisar AGENTS.md. Al existir el backend, ejecutar Maven Wrapper verify antes de solicitar revisión; reportar fallos sin ocultarlos. No modificar dependencias ni ADRs sin justificarlo.
