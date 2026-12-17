@@ -96,3 +96,8 @@ La comprobación final del JAR local confirmó 127.0.0.1:8090, user.timezone=UTC
 El propietario confirmó el dictamen favorable tras revisar directamente en GitHub el workflow, Docker Compose, las propiedades, las pruebas de persistencia y los registros del run 49640960956. La descarga falló antes de compilar en el primer intento. El job 152891438785 resolvió el incidente mediante reintento sin cambiar el SHA. No se confirmó la causa de red.
 
 git rev-parse HEAD y git ls-remote origin confirmaron 4ad4c63ca166face7e33f8480e0bca129344180a. git diff HEAD -- backend compose.yaml .github no mostró diferencias. Desde backend, `.\mvnw.cmd -B -ntp clean verify` terminó en 57,318 s con BUILD SUCCESS y 14 pruebas sin fallos, errores ni omisiones. La desconexión intencional de aidude_test verificó 200 UP, 503 DOWN y recuperación 200 UP. El job exitoso corresponde al código auditado. Los checks del PR se consultan por separado.
+
+## Integración y auditoría independiente · 2026-12-17
+GitHub confirmó el merge del [PR #1](https://github.com/SebaGianniniDev/ESP32-ai-dude/pull/1) y el estado success del [run 50058563708](https://github.com/SebaGianniniDev/ESP32-ai-dude/actions/runs/50058563708) en main. Tras git fetch --no-tags origin main, git rev-parse main origin/main devolvió el mismo commit `de1130d00e8d4b8a365fc38c7758d030f2e2c16f`. El árbol coincide con el del último commit del PR, 12a39de.
+
+En docs/sprint-0-closure, desde backend, `.\mvnw.cmd -B -ntp clean verify` terminó con BUILD SUCCESS en 55,023 s. 14 pruebas sin fallos, errores ni omisiones. HTTP 200 UP, 503 DOWN y 200 UP con la base aislada. El SHA de integración de la fundación no determina todavía el destino de v0.0.1. Falta integrar el cierre documental y verificar la publicación autorizada.

@@ -17,7 +17,7 @@ Objetivo v0.0.1. Estado en progreso. Evidencia: auditoría de Java/Git, Docker h
 - [x] S0-014 Pruebas
 - [x] S0-015 GitHub Actions
 - [x] S0-016 ADRs (índice histórico y ocho ADR individuales)
-- [ ] S0-017 Pull Request de fundación
+- [x] S0-017 Pull Request de fundación
 - [ ] S0-018 Tag v0.0.1
 
 Aceptación: wrapper verify exitoso, Compose/PostgreSQL funcional, migraciones verificadas, health UP, límites modulares comprobados, CI exitosa, PR aprobado y tag publicado. Sin APIs pagas ni hardware obligatorio.
@@ -42,3 +42,6 @@ S0-015 verificada en [GitHub Actions, intento 2](https://github.com/SebaGiannini
 
 ## Preparación de fase 7 · 2026-12-17
 Auditoría independiente favorable del código 4ad4c63. El corte documental anterior a abrir el PR conserva 16/18 tareas verificadas. S0-017 pasa a revisión al abrir el PR y requiere aprobación del propietario. S0-018 requiere publicar v0.0.1 sobre el resultado de la integración autorizada. Mantener abierto el sprint hasta el merge y la publicación del tag.
+
+## Integración de la fundación · 2026-12-17
+S0-017 completada. El propietario integró el [PR #1](https://github.com/SebaGianniniDev/ESP32-ai-dude/pull/1) en main con `de1130d00e8d4b8a365fc38c7758d030f2e2c16f`. [CI de main exitosa](https://github.com/SebaGianniniDev/ESP32-ai-dude/actions/runs/50058563708). 17/18 actividades verificadas. [Retrospectiva](sprint-00-retrospective.md). Sprint abierto. S0-018 solo se completa después de verificar el tag remoto.

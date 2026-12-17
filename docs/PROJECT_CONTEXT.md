@@ -16,3 +16,6 @@ Checkpoint de persistencia publicado en 009ca9b. Autorizadas e implementadas sal
 
 ## Fase 7 en preparación · 2026-12-17
 Auditoría arquitectónica independiente favorable de 4ad4c63. Se revisaron el workflow, Compose, propiedades, pruebas de persistencia y logs de GitHub Actions. S0-015 completada en el segundo intento del mismo SHA. El propietario autorizó el commit documental y abrir el PR hacia main. No autorizó merge, tag ni release. El sprint permanece abierto.
+
+## Estado vigente · 2026-12-17
+La auditoría independiente confirmó la integración del PR #1 por el propietario en main (de1130d) y el éxito de Actions 50058563708. S0-017 completa. S0-018 pendiente. La [retrospectiva](sprints/sprint-00-retrospective.md) documenta la fundación y sus límites. La autorización actual termina al abrir el PR documental. El sprint permanece abierto.

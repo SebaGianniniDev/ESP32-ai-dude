@@ -1,7 +1,7 @@
-# Sprint 0 · Preparación de la fase 7 · 2026-12-17
+# Sprint 0 · Cierre documental · 2026-12-17
 
-Rama chore/sprint-0-bootstrap hacia main. El propietario confirmó la auditoría arquitectónica independiente favorable de 4ad4c63ca166face7e33f8480e0bca129344180a. La preparación del PR modifica solo documentación. S0-015 acreditada por el [job remoto](https://github.com/SebaGianniniDev/ESP32-ai-dude/actions/runs/49640960956/job/152891438785).
+El propietario integró el PR #1 en main (de1130d). CI exitosa. La rama docs/sprint-0-closure prepara únicamente documentación. Revisar [retrospectiva](../sprints/sprint-00-retrospective.md), [evidencia](TECHNICAL_REPORT.md) y [pendientes](OPEN_QUESTIONS.md).
 
-Leer AGENTS.md, [contexto](../PROJECT_CONTEXT.md), [backlog](../sprints/sprint-00.md), [evidencia](TECHNICAL_REPORT.md) y [pendientes](OPEN_QUESTIONS.md). Desde backend ejecutar `.\mvnw.cmd -B -ntp clean verify` con JDK 21 y Docker. Las pruebas negativas usan únicamente Testcontainers.
+El sprint sigue abierto, con 17 de 18 tareas verificadas. Esperar aprobación del propietario para el merge documental. Una vez integrado, confirmar el SHA correspondiente de main y obtener autorización adicional antes de etiquetar.
 
-El alcance autorizado termina al abrir el PR. Revisar los checks del PR y esperar la aprobación del propietario. No integrar, etiquetar, publicar ni iniciar Sprint 1. Sprint 0 permanece abierto.
+Comprobar que v0.0.1 no exista localmente ni en origin. Si existe, detenerse sin moverlo. Tras publicar el tag anotado, verificar en origin tanto el objeto tag como el commit al que apunta. Solo entonces registrar S0-018 en documentación posterior sin mover el tag. No iniciar Sprint 1.
